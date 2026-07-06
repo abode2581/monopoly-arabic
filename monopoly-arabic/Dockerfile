@@ -2,11 +2,11 @@ FROM node:18-alpine
 
 WORKDIR /app
 
-COPY package*.json ./
+COPY monopoly-arabic/package*.json ./
 
 RUN npm install
 
-COPY . .
+COPY monopoly-arabic/ ./
 
 EXPOSE 3000
 
