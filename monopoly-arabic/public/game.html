@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مونوبولي - اللعبة</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-layout">
+    <!-- الشريط الجانبي الأيسر -->
+    <aside class="left-panel">
+        <div class="logo">🎲 مونوبولي</div>
+        
+        <div class="share-box">
+            <h3>🔗 شارك اللعبة</h3>
+            <div class="link-input">
+                <input type="text" id="shareLink" readonly>
+                <button onclick="copyLink()">نسخ</button>
+            </div>
+            <button class="settings-btn" onclick="toggleSettings()">
+                ⚙️ إعدادات الغرفة
+            </button>
+        </div>
+
+        <div class="chat-box">
+            <h3>💬 الدردشة</h3>
+            <div id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="اكتب رسالة...">
+                <button onclick="sendChat()">إرسال</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- اللوحة -->
+    <main class="board-area">
+        <div class="board" id="board">
+            <div class="center">
+                <div class="dice-container">
+                    <div class="die" id="die1">🎲</div>
+                    <div class="die" id="die2">🎲</div>
+                </div>
+                <button class="roll-btn" id="rollBtn" onclick="rollDice()">
+                    🎲 ارمِ النرد
+                </button>
+                <button class="end-btn" id="endBtn" onclick="endTurn()" style="display:none">
+                    ⏭️ إنهاء الدور
+                </button>
+                <div id="gameLog"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- الشريط الجانبي الأيمن -->
+    <aside class="right-panel">
+        <div class="players-list" id="playersList"></div>
+        
+        <button class="bankrupt-btn" onclick="declareBankrupt()">
+            💀 إفلاس
+        </button>
+
+        <div class="my-props">
+            <h3>🏠 ممتلكاتي (<span id="propCount">0</span>)</h3>
+            <div id="myProperties"></div>
+        </div>
+    </aside>
+</div>
+
+<!-- نوافذ منبثقة -->
+<div class="modal hidden" id="buyModal">
+    <div class="modal-content">
+        <h2 id="buyTitle"></h2>
+        <div class="prop-info" id="buyInfo"></div>
+        <button class="btn-primary" onclick="buyProp()">💰 شراء</button>
+        <button class="btn-cancel" onclick="closeBuy()">تخطي</button>
+    </div>
+</div>
+
+<div class="modal hidden" id="propModal">
+    <div class="modal-content" id="propModalContent"></div>
+</div>
+
+<div class="modal hidden" id="settingsModal">
+    <div class="modal-content settings-content">
+        <h2>⚙️ إعدادات الغرفة</h2>
+        <div class="setting-item">
+            <label>💵 الأموال الابتدائية</label>
+            <select id="startingCash">
+                <option value="1000">1000$</option>
+                <option value="1500" selected>1500$</option>
+                <option value="2500">2500$</option>
+                <option value="3000">3000$</option>
+                <option value="5000">5000$</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <label>👥 أقصى عدد لاعبين</label>
+            <select id="maxPlayers">
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6" selected>6</option>
+            </select>
+        </div>
+        <div class="setting-toggle">
+            <label>مضاعفة الإيجار عند امتلاك مجموعة كاملة</label>
+            <input type="checkbox" id="x2rent">
+        </div>
+        <div class="setting-toggle">
+            <label>أموال الإجازة (تجميع الضرائب)</label>
+            <input type="checkbox" id="vacationCash">
+        </div>
+        <div class="setting-toggle">
+            <label>مزاد للعقارات المتخطاة</label>
+            <input type="checkbox" id="auction">
+        </div>
+        <div class="setting-toggle">
+            <label>لا إيجار من السجن</label>
+            <input type="checkbox" id="noRentInPrison">
+        </div>
+        <div class="setting-toggle">
+            <label>ترتيب عشوائي للاعبين</label>
+            <input type="checkbox" id="randomOrder" checked>
+        </div>
+        <button class="btn-primary" onclick="saveSettings()">💾 حفظ</button>
+        <button class="btn-primary" id="startGameBtn" onclick="startGame()">▶️ بدء اللعبة</button>
+        <button class="btn-cancel" onclick="closeSettings()">إغلاق</button>
+    </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="boardData.js"></script>
+<script src="surpriseCards.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

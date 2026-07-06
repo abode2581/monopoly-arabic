@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>مونوبولي العربية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="lobby">
+    <div class="lobby-container">
+        <h1>🎲 مونوبولي العربية</h1>
+        <p class="subtitle">العب مع أصدقائك أونلاين!</p>
+        
+        <div class="input-group">
+            <input type="text" id="playerName" placeholder="اسمك..." maxlength="15">
+        </div>
+
+        <div class="buttons">
+            <button class="btn-primary" onclick="createPrivate()">
+                🔒 إنشاء غرفة خاصة
+            </button>
+            <button class="btn-secondary" onclick="createPublic()">
+                🌍 إنشاء غرفة عامة
+            </button>
+            <button class="btn-random" onclick="joinRandom()">
+                🎯 دخول عشوائي
+            </button>
+        </div>
+
+        <div class="divider">أو</div>
+
+        <div class="input-group">
+            <input type="text" id="roomCode" placeholder="رمز الغرفة...">
+            <button class="btn-join" onclick="joinPrivate()">دخول بالرمز</button>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="lobby.js"></script>
+</body>
+</html>
